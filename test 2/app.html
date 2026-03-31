@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <link rel="stylesheet" href="style.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>Odysport</title>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+    </head>
+<body>
+<!-- Copie statique cachée du formulaire pour que Netlify le détecte au build -->
+<form name="contact-odyssee" data-netlify="true" hidden>
+    <input type="text" name="name">
+    <input type="email" name="email">
+    <textarea name="message"></textarea>
+</form>
+<!-- Bouton Burger -->
+<div id="menu-burger" onclick="toggleLeftMenu()">☰</div>
+
+<!-- Menu Latéral Gauche -->
+<div id="left-menu" class="side-menu">
+    <div class="menu-header">
+        <img src="photos/logo.png" alt="Logo" class="menu-logo" onclick="goToHome()">
+        <span class="close-btn" onclick="toggleLeftMenu()">×</span>
+    </div>
+    <nav>
+	<a href="index.html">Accueil</a>
+        <a href="#" onclick="showSection('game')">🏃 L'Aventure</a>
+        <a href="#" onclick="showSection('about')">👥 Qui sommes-nous ?</a>
+        <a href="#" onclick="showSection('contact')">📩 Nous contacter</a>
+    </nav>
+</div>
+
+<!-- Sections de contenu (Cachées par défaut sauf 'game') -->
+<div id="section-about" class="content-section" style="display:none;">
+    <div class="section-header">
+        <button class="back-btn" onclick="goToHome()">← Retour</button>
+        <h2>Odysport</h2>
+    </div>
+
+    <div class="about-container">
+        <section class="about-text">
+            <h3>Le Concept</h3>
+            <p style="text-align: justify;">Odysport est une plateforme de sport immersif qui transforme vos sessions de course à pied ou de marche en véritables épopées interactives. Grâce à la géolocalisation en temps réel, chaque kilomètre parcouru sur le terrain se traduit par une progression concrète sur une carte mythologique. Ce n'est plus une simple application de suivi de performance : c'est un moteur d'aventure où vos efforts physiques deviennent la clé pour débloquer des chapitres de l'histoire, relever des défis légendaires et explorer des territoires inconnus.</p>
+            
+            <h3>Notre Vision</h3>
+            <p style="text-align: justify;">Notre ambition est de briser la routine de l'entraînement solitaire en plaçant le jeu au cœur de l'effort. Nous croyons que la motivation ne doit pas reposer uniquement sur des chiffres ou des chronomètres, mais sur l'émotion et l'immersion. En fusionnant technologie GPS, narration et design d'expérience, nous voulons transformer chaque sortie sportive en une mission héroïque. Pour nous, chaque utilisateur est un héros en devenir, et notre vision est de faire du sport une aventure dont on a hâte de découvrir la suite.</p>
+            
+            <h3>L'Équipe</h3>
+<div class="team-grid">
+    <div class="team-card">
+        <img src="photos/Jeanne.jpg" alt="Jeanne Devillers--Dos Reis" class="team-photo">
+        <div class="team-name">Jeanne Devillers--Dos Reis</div>
+        <div class="team-quote">Equipe de direction; membre fondatrice <br> "Avec tout le respect."</div>
+    </div>
+    <div class="team-card">
+        <img src="photos/Léana.jpg" alt="Léana Gian" class="team-photo">
+        <div class="team-name">Léana Gian</div>
+        <div class="team-quote">Equipe de direction; membre fondatrice <br> "Ta phrase ici."</div>
+    </div>
+    <div class="team-card">
+        <img src="photos/Raphaël.jpg" alt="Raphaël Blanc--Roumestan" class="team-photo">
+        <div class="team-name">Raphaël Blanc--Roumestan</div>
+        <div class="team-quote">Codeur; équipe produit; membre fondateur <br> "Curieux de presque tout, pressé de rien."</div>
+    </div>
+    <div class="team-card">
+        <img src="photos/Elise-Ambre.jpg" alt="Elise-Ambre Guyot--Gonet" class="team-photo">
+        <div class="team-name">Elise-Ambre Guyot--Gonet</div>
+        <div class="team-quote">Intervenante finance <br> "Ta phrase ici."</div>
+    </div>
+    <div class="team-card">
+        <img src="photos/Erwan.jpg" alt="Erwan Rollando" class="team-photo">
+        <div class="team-name">Erwan Rollando</div>
+        <div class="team-quote">Intervenant data/KPIs <br>"Ta phrase ici."</div>
+    </div>
+    <div class="team-card">
+        <img src="photos/Kheira.jpg" alt="Kheira Gbadamassi" class="team-photo">
+        <div class="team-name">Kheira Gbadamassi</div>
+        <div class="team-quote">Intervenante Marché/Risques <br>"Ta phrase ici."</div>
+    </div>
+    <div class="team-card">
+        <img src="photos/Kim.jpg" alt="Kim Le Gall-Quemener" class="team-photo">
+        <div class="team-name">Kim Le Gall-Quemener</div>
+        <div class="team-quote">Intervenante produit <br> "Ta phrase ici."</div>
+    </div>
+    <div class="team-card">
+        <img src="photos/Mael.jpg" alt="Mael Perriere" class="team-photo">
+        <div class="team-name">Mael Perriere</div>
+        <div class="team-quote">Intervenant Data/KPIs <br> "Ta phrase ici."</div>
+    </div>
+    <div class="team-card">
+        <img src="photos/Karim.jpg" alt="Karim Ahmine" class="team-photo">
+        <div class="team-name">Karim MODIFIER</div>
+        <div class="team-quote">Intervenant Communication/Marketing <br> "Ta phrase ici."</div>
+    </div>
+</div>
+        </section>
+
+        <div class="about-stats-mini">
+            <div class="stat-card">
+                <span>📍</span>
+                <p>Suivi GPS précis</p>
+            </div>
+            <div class="stat-card">
+                <span>🎮</span>
+                <p>Gamification</p>
+            </div>
+            <div class="stat-card">
+                <span>🔥</span>
+                <p>Motivation 100%</p>
+            </div>
+        </div>
+    </div>
+</div>
+</nav>
+
+<!-- Dans la Section Contact (Mise à jour) -->
+<div id="section-contact" class="content-section" style="display:none;">
+    <div class="section-header">
+        <button class="back-btn" onclick="goToHome()">← Retour</button>
+        <h2>Nous contacter</h2>
+    </div>
+
+    <div class="contact-container">
+        <div class="contact-card">
+            <div class="contact-method">
+                <span class="icon">📩</span>
+                <p><strong>Email</strong><br><a href="direction@ody-sport.fr" class="__cf_email__" data-cfemail="a2c1cdccd6c3c1d6e2d6cdccc6cdcfc3cbccc78cc4d0">[email&#160;protected]</a></p>
+            </div>
+            <div class="contact-method">
+                <span class="icon">📸</span>
+                <p><strong>Instagram</strong><br>@odysport.officiel</p>
+                <a href="https://www.instagram.com/odysport.officiel" target="_blank" class="btn-insta-mini">S'abonner</a>
+            </div>
+        </div>
+
+        <form name="contact-odyssee" method="POST" data-netlify="true" action="merci.html" class="contact-form">
+            <input type="hidden" name="form-name" value="contact-odyssee" />
+            <div class="form-group">
+                <label>Nom de l'athlète</label>
+                <input type="text" name="name" placeholder="Ex : Jean Dupont" required>
+            </div>
+            <div class="form-group">
+                <label>Email</label>
+                <input type="email" name="email" placeholder="ton@email.com" required>
+            </div>
+            <div class="form-group">
+                <label>Message</label>
+                <textarea name="message" rows="5" placeholder="Ton message..." required></textarea>
+            </div>
+            <button type="submit" class="btn-send">Envoyer l'éclair ⚡</button>
+        </form>
+    </div>
+</div>
+<div id="auth-overlay" class="auth-overlay">
+    <div class="auth-card">
+        <h1>🧟 L'Odyssée</h1>
+        <p>Connecte-toi pour sauvegarder ton XP et tes badges</p>
+<button id="btn-google-login" class="login-google">
+    Continuer avec Google
+</button>
+        <div class="separator">ou</div>
+        <input type="email" id="auth-email" placeholder="Email">
+        <input type="password" id="auth-pass" placeholder="Mot de passe">
+        <div class="auth-buttons">
+            <button id="btn-login">Connexion</button>
+            <button id="btn-signup">S'inscrire</button>
+        </div>
+    </div>
+</div>
+<!-- ══════════════════════════════
+     MAIN APP
+══════════════════════════════ -->
+<div class="app-container" id="appContainer">
+
+    <header class="header">
+        <div class="logo">
+            <img src="photos/logo.png" style="height:36px;width:auto;" alt="Odysport">
+            <h1>Odysport</h1>
+        </div>
+        <div class="stats">
+            <div class="stat">
+                <span class="stat-value" id="distance">0</span>
+                <span class="stat-label">km</span>
+            </div>
+            <div class="stat">
+                <span class="stat-value" id="xp">0</span>
+                <span class="stat-label">XP</span>
+            </div>
+            <div class="stat">
+                <span class="stat-value" id="pace">0</span>
+                <span class="stat-label">km/h</span>
+            </div>
+            <button class="sidebar-toggle" id="sidebarToggle" onclick="toggleSidebar()">
+                📊 <span>Profil</span>
+            </button>
+        </div>
+    </header>
+
+    <div id="map" class="map"></div>
+
+    <div class="panels-container">
+        <div class="progress-panel">
+            <div class="panel-header">
+                <span class="panel-icon">🎯</span>
+                <h3>Progression</h3>
+                <span class="step-indicator" id="stepIndicator">0/0</span>
+            </div>
+            <div class="checkpoint-list" id="checkpointList">
+                <div class="checkpoint-placeholder">Démarre ton aventure pour voir les étapes</div>
+            </div>
+            <div class="inventory-mini">
+                📦 Inventaire : <span id="inventoryCount">0</span> objet(s)
+            </div>
+        </div>
+
+        <div class="narration-panel">
+            <div class="panel-header">
+                <span class="panel-icon">📖</span>
+                <h3>L'Histoire</h3>
+                <button class="play-audio-btn" id="playAudioBtn">
+                    <span class="audio-wave-label">🔊 Lire</span>
+                    <span class="audio-wave">
+                        <span></span><span></span><span></span><span></span><span></span>
+                    </span>
+                </button>
+            </div>
+            <div class="narration-text" id="narrationText">👋 Bienvenue dans L'Odyssée Sportive !
+
+Choisis ton mode, ton scénario, et clique sur Démarrer.</div>
+        </div>
+    </div>
+
+    <div class="controls-bar">
+        <div class="mode-selector">
+            <button class="mode-btn active" data-mode="fiction">🎭 Fiction</button>
+            <button class="mode-btn" data-mode="jury">🎓 Jury ESSEC</button>
+        </div>
+        <div class="scenario-container" id="scenarioContainer">
+            <div class="scenario-buttons">
+                <button class="scenario-btn active" data-scenario="zombie">🧟 Zombie</button>
+                <button class="scenario-btn" data-scenario="spy">🕵️ Espion</button>
+                <button class="scenario-btn" data-scenario="fantasy">⚔️ Fantaisie</button>
+            </div>
+        </div>
+        <div class="action-buttons">
+            <button class="control-btn primary" id="startBtn">▶ Démarrer l'aventure</button>
+            <button class="control-btn secondary" id="resetBtn">🔄 Réinitialiser</button>
+        </div>
+    </div>
+</div>
+
+
+<!-- ══════════════════════════════
+     RIGHT SIDEBAR
+══════════════════════════════ -->
+<div class="right-sidebar" id="rightSidebar">
+    <div class="sidebar-header">
+        <h2>Mon Profil</h2>
+        <button class="sidebar-close" onclick="toggleSidebar()">✕</button>
+    </div>
+
+    <div class="sidebar-tabs">
+        <button class="stab active" onclick="showTab('stats')">📈 Stats</button>
+        <button class="stab" onclick="showTab('share')">📤 Partager</button>
+        <button class="stab" onclick="showTab('badges')">🏅 Badges</button>
+    </div>
+
+    <div class="sidebar-content">
+
+        <!-- ── STATS TAB ── -->
+        <div class="tab-panel active" id="tab-stats">
+            <div class="stat-card">
+                <div class="stat-card-title">Session actuelle</div>
+                <div class="stat-grid">
+                    <div class="stat-item">
+                        <div class="stat-item-val" id="s-dist">0.00</div>
+                        <div class="stat-item-lbl">km parcourus</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-item-val" id="s-xp">0</div>
+                        <div class="stat-item-lbl">XP gagnés</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-item-val" id="s-cp">0/5</div>
+                        <div class="stat-item-lbl">checkpoints</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-item-val" id="s-pace">0</div>
+                        <div class="stat-item-lbl">km/h moy.</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-card-title">Totaux (toutes sessions)</div>
+                <div class="bar-row">
+                    <span class="bar-label">Distance</span>
+                    <div class="bar-track"><div class="bar-fill" id="bar-total-dist" style="width:0%;background:var(--accent)"></div></div>
+                    <span class="bar-val" id="lbl-total-dist">0 km</span>
+                </div>
+                <div class="bar-row">
+                    <span class="bar-label">XP total</span>
+                    <div class="bar-track"><div class="bar-fill" id="bar-total-xp" style="width:0%;background:var(--accent2)"></div></div>
+                    <span class="bar-val" id="lbl-total-xp">0</span>
+                </div>
+                <div class="bar-row">
+                    <span class="bar-label">Aventures</span>
+                    <div class="bar-track"><div class="bar-fill" id="bar-total-runs" style="width:0%;background:var(--green)"></div></div>
+                    <span class="bar-val" id="lbl-total-runs">0</span>
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-card-title">Dernières aventures</div>
+                <div id="history-list">
+                    <div style="text-align:center;color:var(--text2);font-size:12px;padding:16px 0">Aucune aventure terminée</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ── SHARE TAB ── -->
+        <div class="tab-panel" id="tab-share">
+            <div class="share-card">
+                <div class="share-card-title">Carte de performance</div>
+                <div class="perf-card" id="perfCard">
+                    <div class="perf-card-title">🏃 L'ODYSSÉE SPORTIVE</div>
+                    <div class="perf-card-scenario" id="pc-scenario">Mode : —</div>
+                    <div class="perf-card-stats">
+                        <div class="perf-stat">
+                            <div class="perf-stat-val" id="pc-dist">0.00</div>
+                            <div class="perf-stat-lbl">km</div>
+                        </div>
+                        <div class="perf-stat">
+                            <div class="perf-stat-val" id="pc-xp">0</div>
+                            <div class="perf-stat-lbl">XP</div>
+                        </div>
+                        <div class="perf-stat">
+                            <div class="perf-stat-val" id="pc-cp">0/5</div>
+                            <div class="perf-stat-lbl">étapes</div>
+                        </div>
+                    </div>
+                    <div class="perf-badges-row" id="pc-badges"></div>
+                </div>
+
+                <button class="share-btn copy" onclick="copyPerfText()">📋 Copier mes perfs</button>
+                <button class="share-btn text" onclick="shareWhatsApp()">💬 Partager via WhatsApp</button>
+                <button class="share-btn text" onclick="shareNative()">📤 Partager...</button>
+                <div class="share-copied" id="share-copied">✓ Copié dans le presse-papiers !</div>
+            </div>
+
+            <div class="share-card">
+                <div class="share-card-title">Texte de partage</div>
+                <textarea id="share-text-area" readonly style="
+                    width:100%; background:var(--bg); border:1px solid var(--border);
+                    border-radius:8px; padding:10px; color:var(--text); font-family:'DM Sans',sans-serif;
+                    font-size:12px; line-height:1.6; resize:none; height:100px; outline:none;
+                "></textarea>
+            </div>
+        </div>
+
+        <!-- ── BADGES TAB ── -->
+        <div class="tab-panel" id="tab-badges">
+            <div class="badge-section-title">🏃 Distance</div>
+            <div class="badges-grid" id="badges-distance"></div>
+
+            <div class="badge-section-title">⚡ Vitesse</div>
+            <div class="badges-grid" id="badges-speed"></div>
+
+            <div class="badge-section-title">🎯 Aventures</div>
+            <div class="badges-grid" id="badges-adventure"></div>
+
+            <div class="badge-section-title">🌟 Spéciaux</div>
+            <div class="badges-grid" id="badges-special"></div>
+        </div>
+
+    </div>
+</div>
+
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script type="module" src="script.js"></script>
+<div id="share-card-overlay" class="share-overlay" style="display:none;">
+    <div class="share-card" id="capture-area">
+        <div class="card-header">
+            <span class="card-logo">🧟 L'Odyssée</span>
+            <span id="card-date">30 Mars 2026</span>
+        </div>
+        
+        <div class="card-body">
+            <h2 id="card-scenario-name">SURVIE ZOMBIE</h2>
+            <div class="main-stats">
+                <div class="stat-big">
+                    <span id="card-dist">5.2</span>
+                    <label>KM</label>
+                </div>
+                <div class="stat-big">
+                    <span id="card-xp">1250</span>
+                    <label>XP</label>
+                </div>
+            </div>
+            
+            <div class="secondary-stats">
+                <div class="s-stat">⏱ <span id="card-pace">12</span> km/h</div>
+                <div class="s-stat">📍 <span id="card-cp">5/5</span> CP</div>
+            </div>
+
+            <div class="badges-section">
+                <p>BADGES OBTENUS</p>
+                <div id="card-badges-list" class="badges-row">
+                    <!-- Les badges s'injecteront ici -->
+                </div>
+            </div>
+        </div>
+
+        <div class="card-footer">
+            <p>Rejoins l'aventure sur <strong>odyssee-essec.fr</strong></p>
+        </div>
+    </div>

@@ -1,0 +1,1170 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Odysport — L'Aventure Commence</title>
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500;600&family=Barlow+Condensed:wght@700;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #0f1117;
+            --surface: #1a1d27;
+            --accent: #f97316;
+            --accent2: #6366f1;
+            --green: #22c55e;
+            --text: #e8eaf0;
+            --text2: #8b92a8;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        html { scroll-behavior: smooth; }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            overflow-x: hidden;
+            cursor: none;
+        }
+
+        /* ── CUSTOM CURSOR ── */
+        .cursor {
+            position: fixed;
+            width: 12px; height: 12px;
+            background: var(--accent);
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 9999;
+            transform: translate(-50%, -50%);
+            transition: transform 0.1s, width 0.2s, height 0.2s, background 0.2s;
+            mix-blend-mode: difference;
+        }
+        .cursor-ring {
+            position: fixed;
+            width: 36px; height: 36px;
+            border: 2px solid rgba(249,115,22,0.5);
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 9998;
+            transform: translate(-50%, -50%);
+            transition: all 0.12s ease;
+        }
+
+        /* ── NAV ── */
+        nav {
+            position: fixed;
+            top: 0; left: 0; right: 0;
+            z-index: 100;
+            padding: 20px 48px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: linear-gradient(to bottom, rgba(15,17,23,0.95), transparent);
+        }
+
+        .nav-logo {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 28px;
+            color: var(--accent);
+            letter-spacing: 3px;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .nav-logo span { color: var(--text); }
+
+        .nav-cta {
+            background: var(--accent);
+            color: #fff;
+            font-family: 'DM Sans', sans-serif;
+            font-weight: 600;
+            font-size: 14px;
+            padding: 10px 24px;
+            border: none;
+            border-radius: 2px;
+            cursor: none;
+            text-decoration: none;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            clip-path: polygon(8px 0%, 100% 0%, calc(100% - 8px) 100%, 0% 100%);
+            transition: background 0.2s, transform 0.2s;
+        }
+        .nav-cta:hover { background: #ea6200; transform: scale(1.04); }
+
+        /* ── HERO ── */
+        .hero {
+            position: relative;
+            height: 100vh;
+            display: flex;
+            align-items: flex-end;
+            overflow: hidden;
+        }
+
+        /* Slideshow container */
+        .slides {
+            position: absolute;
+            inset: 0;
+        }
+
+        .slide {
+            position: absolute;
+            inset: 0;
+            opacity: 0;
+            transition: opacity 1.2s ease;
+            background-size: cover;
+            background-position: center;
+        }
+        .slide.active { opacity: 1; }
+
+        /* Placeholders stylés */
+        .slide-1 {
+            background-color: #1a1d27;
+            background-image:
+                linear-gradient(135deg, rgba(249,115,22,0.15) 0%, transparent 50%),
+                repeating-linear-gradient(45deg, transparent, transparent 40px, rgba(255,255,255,0.015) 40px, rgba(255,255,255,0.015) 41px);
+        }
+        .slide-2 {
+            background-color: #151822;
+            background-image:
+                linear-gradient(225deg, rgba(99,102,241,0.2) 0%, transparent 60%),
+                repeating-linear-gradient(-45deg, transparent, transparent 40px, rgba(255,255,255,0.015) 40px, rgba(255,255,255,0.015) 41px);
+        }
+        .slide-3 {
+            background-color: #111420;
+            background-image:
+                radial-gradient(ellipse at 70% 30%, rgba(249,115,22,0.12) 0%, transparent 70%),
+                repeating-linear-gradient(0deg, transparent, transparent 60px, rgba(255,255,255,0.01) 60px, rgba(255,255,255,0.01) 61px);
+        }
+
+        /* Labels placeholder */
+        .slide-label {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-family: 'Barlow Condensed', sans-serif;
+            font-size: 90px;
+            font-weight: 900;
+            color: rgba(255,255,255,0.04);
+            letter-spacing: 8px;
+            white-space: nowrap;
+            pointer-events: none;
+            text-transform: uppercase;
+        }
+
+        /* Overlay gradient */
+        .hero::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background:
+                linear-gradient(to top, rgba(15,17,23,1) 0%, rgba(15,17,23,0.5) 40%, rgba(15,17,23,0.1) 100%),
+                linear-gradient(to right, rgba(15,17,23,0.7) 0%, transparent 60%);
+            z-index: 1;
+        }
+
+        /* Grain overlay */
+        .hero::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            opacity: 0.04;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+            background-size: 256px;
+            z-index: 2;
+            pointer-events: none;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 3;
+            padding: 0 48px 80px;
+            max-width: 780px;
+        }
+
+        .hero-tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(249,115,22,0.12);
+            border: 1px solid rgba(249,115,22,0.3);
+            color: var(--accent);
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            padding: 6px 14px;
+            border-radius: 2px;
+            margin-bottom: 24px;
+            opacity: 0;
+            animation: fadeUp 0.7s 0.3s forwards;
+        }
+        .hero-tag::before {
+            content: '';
+            width: 6px; height: 6px;
+            background: var(--accent);
+            border-radius: 50%;
+            animation: pulse 1.5s infinite;
+        }
+
+        .hero-title {
+            font-family: 'Barlow Condensed', sans-serif;
+            font-size: clamp(72px, 10vw, 130px);
+            font-weight: 900;
+            line-height: 0.9;
+            text-transform: uppercase;
+            letter-spacing: -1px;
+            margin-bottom: 24px;
+            opacity: 0;
+            animation: fadeUp 0.8s 0.5s forwards;
+        }
+
+        .hero-title em {
+            font-style: normal;
+            color: var(--accent);
+            position: relative;
+            display: inline-block;
+        }
+        .hero-title em::after {
+            content: '';
+            position: absolute;
+            bottom: 4px;
+            left: 0; right: 0;
+            height: 4px;
+            background: var(--accent);
+            transform: scaleX(0);
+            transform-origin: left;
+            animation: lineIn 0.6s 1.2s forwards;
+        }
+
+        .hero-sub {
+            font-size: 17px;
+            color: var(--text2);
+            font-weight: 300;
+            max-width: 480px;
+            line-height: 1.6;
+            margin-bottom: 40px;
+            opacity: 0;
+            animation: fadeUp 0.8s 0.7s forwards;
+        }
+
+        .hero-actions {
+            display: flex;
+            gap: 16px;
+            align-items: center;
+            opacity: 0;
+            animation: fadeUp 0.8s 0.9s forwards;
+        }
+
+        .btn-primary {
+            background: var(--accent);
+            color: #fff;
+            font-weight: 700;
+            font-size: 15px;
+            padding: 16px 36px;
+            border: none;
+            border-radius: 2px;
+            cursor: none;
+            text-decoration: none;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            clip-path: polygon(10px 0%, 100% 0%, calc(100% - 10px) 100%, 0% 100%);
+            transition: background 0.2s, transform 0.15s;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .btn-primary:hover { background: #ea6200; transform: translateY(-2px); }
+        .btn-primary svg { transition: transform 0.2s; }
+        .btn-primary:hover svg { transform: translateX(4px); }
+
+        .btn-secondary {
+            color: var(--text2);
+            font-size: 14px;
+            font-weight: 500;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: color 0.2s;
+        }
+        .btn-secondary:hover { color: var(--text); }
+
+        /* Slide indicators */
+        .slide-dots {
+            position: absolute;
+            bottom: 88px;
+            right: 48px;
+            z-index: 3;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+        .dot {
+            width: 3px;
+            height: 20px;
+            background: rgba(255,255,255,0.2);
+            border-radius: 2px;
+            cursor: none;
+            transition: background 0.3s, height 0.3s;
+        }
+        .dot.active { background: var(--accent); height: 36px; }
+
+        /* Scroll indicator */
+        .scroll-hint {
+            position: absolute;
+            bottom: 36px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 3;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+            opacity: 0;
+            animation: fadeIn 1s 1.5s forwards;
+        }
+        .scroll-hint span {
+            font-size: 10px;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: var(--text2);
+        }
+        .scroll-line {
+            width: 1px;
+            height: 40px;
+            background: linear-gradient(to bottom, var(--accent), transparent);
+            animation: scrollAnim 1.5s ease infinite;
+        }
+
+        /* ── STATS BAR ── */
+        .stats-bar {
+            background: var(--surface);
+            border-top: 1px solid rgba(255,255,255,0.05);
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+            padding: 28px 48px;
+            display: flex;
+            gap: 0;
+            overflow: hidden;
+        }
+
+        .stat-item {
+            flex: 1;
+            text-align: center;
+            padding: 0 24px;
+            position: relative;
+        }
+        .stat-item:not(:last-child)::after {
+            content: '';
+            position: absolute;
+            right: 0; top: 10%; bottom: 10%;
+            width: 1px;
+            background: rgba(255,255,255,0.07);
+        }
+
+        .stat-num {
+            font-family: 'Barlow Condensed', sans-serif;
+            font-size: 44px;
+            font-weight: 900;
+            color: var(--accent);
+            line-height: 1;
+            letter-spacing: -1px;
+        }
+        .stat-unit {
+            font-size: 16px;
+            color: var(--text2);
+            font-weight: 400;
+        }
+        .stat-label {
+            font-size: 11px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: var(--text2);
+            margin-top: 4px;
+        }
+
+        /* ── FEATURES ── */
+        .section {
+            padding: 100px 48px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-tag {
+            font-size: 11px;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: var(--accent);
+            font-weight: 600;
+            margin-bottom: 16px;
+        }
+
+        .section-title {
+            font-family: 'Barlow Condensed', sans-serif;
+            font-size: clamp(42px, 5vw, 68px);
+            font-weight: 900;
+            text-transform: uppercase;
+            line-height: 1;
+            margin-bottom: 60px;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2px;
+        }
+
+        .feature-card {
+            background: var(--surface);
+            padding: 40px 32px;
+            position: relative;
+            overflow: hidden;
+            transition: background 0.3s;
+        }
+        .feature-card:hover { background: #1e2131; }
+
+        .feature-card::before {
+            content: '';
+            position: absolute;
+            bottom: 0; left: 0; right: 0;
+            height: 2px;
+            background: var(--accent);
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform 0.35s ease;
+        }
+        .feature-card:hover::before { transform: scaleX(1); }
+
+        .feature-icon {
+            font-size: 32px;
+            margin-bottom: 20px;
+            display: block;
+        }
+
+        .feature-title {
+            font-family: 'Barlow Condensed', sans-serif;
+            font-size: 26px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 12px;
+        }
+
+        .feature-desc {
+            font-size: 14px;
+            color: var(--text2);
+            line-height: 1.7;
+        }
+
+        /* ── PHOTO BAND ── */
+        .photo-band {
+            overflow: hidden;
+            padding: 60px 0;
+            background: var(--surface);
+            border-top: 1px solid rgba(255,255,255,0.04);
+            border-bottom: 1px solid rgba(255,255,255,0.04);
+        }
+
+        .band-track {
+            display: flex;
+            gap: 16px;
+            animation: bandScroll 30s linear infinite;
+            width: max-content;
+        }
+
+        .band-item {
+            width: 280px;
+            height: 180px;
+            border-radius: 4px;
+            overflow: hidden;
+            flex-shrink: 0;
+            position: relative;
+        }
+
+        .band-placeholder {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Barlow Condensed', sans-serif;
+            font-size: 18px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: rgba(255,255,255,0.15);
+        }
+        .band-placeholder.c1 { background: linear-gradient(135deg, #1e2235, #151822); background-image: linear-gradient(135deg, rgba(249,115,22,0.08), rgba(249,115,22,0.03)); }
+        .band-placeholder.c2 { background: linear-gradient(135deg, #1a1d30, #111520); background-image: linear-gradient(225deg, rgba(99,102,241,0.1), rgba(99,102,241,0.03)); }
+        .band-placeholder.c3 { background: linear-gradient(135deg, #1c2028, #0f1320); }
+        .band-placeholder.c4 { background: linear-gradient(135deg, #1e1a2e, #12101e); background-image: linear-gradient(45deg, rgba(249,115,22,0.05), transparent); }
+
+        /* ── CTA BLOCK ── */
+        .cta-block {
+            padding: 100px 48px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cta-block::before {
+            content: '';
+            position: absolute;
+            top: 50%; left: 50%;
+            transform: translate(-50%, -50%);
+            width: 600px; height: 600px;
+            background: radial-gradient(circle, rgba(249,115,22,0.08) 0%, transparent 70%);
+            pointer-events: none;
+        }
+
+        .cta-block .hero-tag { margin: 0 auto 24px; }
+
+        .cta-block .section-title {
+            margin-bottom: 20px;
+        }
+
+        .cta-block p {
+            color: var(--text2);
+            font-size: 16px;
+            max-width: 500px;
+            margin: 0 auto 40px;
+            line-height: 1.7;
+        }
+
+        .cta-block .hero-actions {
+            justify-content: center;
+            opacity: 1;
+            animation: none;
+        }
+
+        /* ── FOOTER ── */
+        footer {
+            padding: 32px 48px;
+            border-top: 1px solid rgba(255,255,255,0.05);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        footer .nav-logo { font-size: 20px; }
+
+        footer p {
+            font-size: 12px;
+            color: var(--text2);
+        }
+
+        /* ── PRICING ── */
+        .pricing-toggle {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            margin-bottom: 56px;
+        }
+        .toggle-label {
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--text2);
+            transition: color 0.2s;
+            letter-spacing: 0.5px;
+        }
+        .toggle-label.active { color: var(--text); }
+
+        .toggle-track {
+            width: 48px; height: 26px;
+            background: var(--surface2);
+            border-radius: 13px;
+            position: relative;
+            cursor: none;
+            border: 1px solid rgba(255,255,255,0.08);
+            transition: background 0.3s;
+        }
+        .toggle-track.on { background: var(--accent); }
+        .toggle-thumb {
+            position: absolute;
+            top: 3px; left: 3px;
+            width: 18px; height: 18px;
+            background: #fff;
+            border-radius: 50%;
+            transition: transform 0.3s cubic-bezier(.4,0,.2,1);
+        }
+        .toggle-thumb.on { transform: translateX(22px); }
+
+        .annual-badge {
+            background: rgba(34,197,94,0.15);
+            border: 1px solid rgba(34,197,94,0.35);
+            color: var(--green);
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            padding: 3px 10px;
+            border-radius: 20px;
+            opacity: 0;
+            transform: translateX(-6px);
+            transition: opacity 0.3s, transform 0.3s;
+        }
+        .annual-badge.visible { opacity: 1; transform: translateX(0); }
+
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+            align-items: start;
+        }
+
+        .pricing-card {
+            background: var(--surface);
+            border: 1px solid rgba(255,255,255,0.06);
+            border-radius: 4px;
+            padding: 40px 36px;
+            position: relative;
+            overflow: hidden;
+            transition: border-color 0.3s;
+        }
+        .pricing-card.premium {
+            border-color: rgba(249,115,22,0.35);
+            background: #1a1d27;
+        }
+        .pricing-card.premium:hover { border-color: rgba(249,115,22,0.6); }
+
+        .premium-glow {
+            position: absolute;
+            top: -80px; right: -80px;
+            width: 240px; height: 240px;
+            background: radial-gradient(circle, rgba(249,115,22,0.1) 0%, transparent 70%);
+            pointer-events: none;
+        }
+
+        .premium-ribbon {
+            position: absolute;
+            top: 20px; right: -28px;
+            background: var(--accent);
+            color: #fff;
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            padding: 5px 36px;
+            transform: rotate(45deg);
+        }
+
+        .pricing-plan {
+            font-family: 'Barlow Condensed', sans-serif;
+            font-size: 14px;
+            font-weight: 700;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: var(--text2);
+            margin-bottom: 16px;
+        }
+        .pricing-card.premium .pricing-plan { color: var(--accent); }
+
+        .pricing-price {
+            display: flex;
+            align-items: baseline;
+            gap: 6px;
+            margin-bottom: 16px;
+        }
+        .price-amount {
+            font-family: 'Barlow Condensed', sans-serif;
+            font-size: 56px;
+            font-weight: 900;
+            line-height: 1;
+            transition: all 0.3s;
+        }
+        .price-period {
+            font-size: 14px;
+            color: var(--text2);
+            font-weight: 400;
+        }
+
+        .pricing-desc {
+            font-size: 13px;
+            color: var(--text2);
+            line-height: 1.6;
+            margin-bottom: 28px;
+        }
+
+        .pricing-features {
+            list-style: none;
+            margin-bottom: 32px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+        .pricing-features li {
+            font-size: 14px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .feat-yes { color: var(--text); }
+        .feat-no  { color: var(--text2); opacity: 0.45; text-decoration: line-through; text-decoration-color: rgba(255,255,255,0.15); }
+
+        .btn-pricing {
+            display: block;
+            text-align: center;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 14px;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            padding: 14px 24px;
+            border-radius: 2px;
+            transition: all 0.2s;
+            clip-path: polygon(8px 0%, 100% 0%, calc(100% - 8px) 100%, 0% 100%);
+        }
+        .btn-pricing.free {
+            background: rgba(255,255,255,0.06);
+            color: var(--text);
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+        .btn-pricing.free:hover { background: rgba(255,255,255,0.1); }
+        .btn-pricing.premium-btn {
+            background: var(--accent);
+            color: #fff;
+        }
+        .btn-pricing.premium-btn:hover { background: #ea6200; transform: translateY(-2px); }
+
+        .annual-saving {
+            text-align: center;
+            font-size: 12px;
+            color: var(--green);
+            margin-top: 14px;
+        }
+
+        @media (max-width: 768px) {
+            .pricing-grid { grid-template-columns: 1fr; }
+            #pricing { padding: 60px 20px; }
+        }
+
+        /* ── ANIMATIONS ── */
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to   { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes fadeIn {
+            to { opacity: 1; }
+        }
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.3; }
+        }
+        @keyframes lineIn {
+            to { transform: scaleX(1); }
+        }
+        @keyframes scrollAnim {
+            0%   { transform: scaleY(0); transform-origin: top; opacity: 1; }
+            50%  { transform: scaleY(1); transform-origin: top; opacity: 1; }
+            51%  { transform-origin: bottom; }
+            100% { transform: scaleY(0); transform-origin: bottom; opacity: 0; }
+        }
+        @keyframes bandScroll {
+            from { transform: translateX(0); }
+            to   { transform: translateX(-50%); }
+        }
+
+        /* ── REVEAL ON SCROLL ── */
+        .reveal {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: opacity 0.7s ease, transform 0.7s ease;
+        }
+        .reveal.visible {
+            opacity: 1;
+            transform: none;
+        }
+
+        /* ── RESPONSIVE ── */
+        @media (max-width: 768px) {
+            nav { padding: 16px 20px; }
+            .hero-content { padding: 0 20px 60px; }
+            .stats-bar { padding: 20px; gap: 0; flex-wrap: wrap; }
+            .stat-item { min-width: 50%; }
+            .section { padding: 60px 20px; }
+            .features-grid { grid-template-columns: 1fr; }
+            .slide-dots { right: 20px; }
+            footer { flex-direction: column; gap: 12px; text-align: center; }
+            .cta-block { padding: 60px 20px; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="cursor" id="cursor"></div>
+    <div class="cursor-ring" id="cursorRing"></div>
+
+    <!-- NAV -->
+    <nav>
+        <a class="nav-logo" href="#">ODY<span>SPORT</span></a>
+        <a class="nav-cta" href="app.html">Lancer l'aventure →</a>
+    </nav>
+
+    <!-- HERO -->
+    <section class="hero">
+        <div class="slides">
+            <div class="slide slide-1 active">
+    <img src="photos/image 1.jpg" alt="Description" style="width:100%; height:100%; object-fit:cover;">
+</div>
+            <div class="slide slide-2">
+                <div class="slide-label">photos/image 2</div>
+    <img src="photos/image 2.jpg" alt="Description" style="width:100%; height:100%; object-fit:cover;">
+</div>
+            <div class="slide slide-3">
+    <img src="photos/image 3.jpg" alt="Description" style="width:100%; height:100%; object-fit:cover;">
+</div>
+        </div>
+
+        <div class="slide-dots" id="slideDots">
+            <div class="dot active" onclick="goToSlide(0)"></div>
+            <div class="dot" onclick="goToSlide(1)"></div>
+            <div class="dot" onclick="goToSlide(2)"></div>
+        </div>
+
+        <div class="hero-content">
+            <div class="hero-tag">Sport × Immersion × Aventure</div>
+            <h1 class="hero-title">
+                Cours.<br>
+                <em>Explore.</em><br>
+                Deviens.
+            </h1>
+            <p class="hero-sub">
+                Odysport transforme chaque kilomètre parcouru en une épopée légendaire. GPS en temps réel, récits interactifs, défis mythologiques — ton effort devient l'histoire.
+            </p>
+            <div class="hero-actions">
+                <a href="app.html" class="btn-primary">
+                    Démarrer l'aventure
+                    <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                        <path d="M3 8h10M9 4l4 4-4 4" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </a>
+                <a href="#features" class="btn-secondary">
+                    <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                        <circle cx="8" cy="8" r="6.5" stroke="currentColor" stroke-width="1.5"/>
+                        <path d="M6 8l2-2 2 2M8 6v4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                    </svg>
+                    En savoir plus
+                </a>
+            </div>
+        </div>
+
+        <div class="scroll-hint">
+            <span>Scroll</span>
+            <div class="scroll-line"></div>
+        </div>
+    </section>
+
+    <!-- STATS BAR -->
+    <div class="stats-bar reveal">
+        <div class="stat-item">
+            <div class="stat-num">5<span class="stat-unit">+</span></div>
+            <div class="stat-label">Scénarios</div>
+        </div>
+        <div class="stat-item">
+            <div class="stat-num">GPS<span class="stat-unit"> live</span></div>
+            <div class="stat-label">Suivi temps réel</div>
+        </div>
+        <div class="stat-item">
+            <div class="stat-num">∞</div>
+            <div class="stat-label">Défis à relever</div>
+        </div>
+        <div class="stat-item">
+            <div class="stat-num">100<span class="stat-unit">%</span></div>
+            <div class="stat-label">Motivation</div>
+        </div>
+    </div>
+
+    <!-- FEATURES -->
+    <div id="features" style="background: var(--bg);">
+        <div class="section">
+            <div class="section-tag reveal">Le concept</div>
+            <h2 class="section-title reveal">Pas une appli.<br>Une épopée.</h2>
+
+            <div class="features-grid">
+                <div class="feature-card reveal" style="transition-delay: 0.0s">
+                    <span class="feature-icon">📍</span>
+                    <div class="feature-title">GPS Légendaire</div>
+                    <p class="feature-desc">Chaque pas que tu fais dans le monde réel se traduit en progression sur une carte mythologique vivante. La ville devient ton arène.</p>
+                </div>
+                <div class="feature-card reveal" style="transition-delay: 0.1s">
+                    <span class="feature-icon">⚔️</span>
+                    <div class="feature-title">Récits interactifs</div>
+                    <p class="feature-desc">Débloque des chapitres d'histoire, relève des défis légendaires. Ton allure, ta distance, tes choix — tout nourrit le récit.</p>
+                </div>
+                <div class="feature-card reveal" style="transition-delay: 0.2s">
+                    <span class="feature-icon">🏅</span>
+                    <div class="feature-title">Badges & XP</div>
+                    <p class="feature-desc">Gagne de l'expérience, débloque des badges rares, partage tes exploits. Chaque sortie est une victoire à célébrer.</p>
+                </div>
+                <div class="feature-card reveal" style="transition-delay: 0.3s">
+                    <span class="feature-icon">🗺️</span>
+                    <div class="feature-title">Checkpoints</div>
+                    <p class="feature-desc">Des zones secrètes à atteindre, des événements déclenchés par ta position. Découvre le monde autrement.</p>
+                </div>
+                <div class="feature-card reveal" style="transition-delay: 0.4s">
+                    <span class="feature-icon">📊</span>
+                    <div class="feature-title">Stats en direct</div>
+                    <p class="feature-desc">Vitesse, distance, rythme, XP — ton tableau de bord de héros visible à chaque instant de ta session.</p>
+                </div>
+                <div class="feature-card reveal" style="transition-delay: 0.5s">
+                    <span class="feature-icon">📤</span>
+                    <div class="feature-title">Partage tes perfs</div>
+                    <p class="feature-desc">Génère ta carte de performance et partage ton aventure avec ta communauté. Instagram, WhatsApp, où tu veux.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- PHOTO BAND (défilant) -->
+    <div class="photo-band">
+        <div class="band-track" id="bandTrack">
+            <!-- Première série -->
+            <div class="band-item">
+    <img src="photos/image 4.jpg" alt="Description" style="width:100%; height:100%; object-fit:cover;">
+</div>
+<div class="band-item">
+    <img src="photos/image 5.jpg" alt="Description" style="width:100%; height:100%; object-fit:cover;">
+</div>
+<div class="band-item">
+    <img src="photos/image 6.jpg" alt="Description" style="width:100%; height:100%; object-fit:cover;">
+</div>
+<div class="band-item">
+    <img src="photos/image 7.jpg" alt="Description" style="width:100%; height:100%; object-fit:cover;">
+</div>
+<div class="band-item">
+    <img src="photos/image 8.jpg" alt="Description" style="width:100%; height:100%; object-fit:cover;">
+</div>
+<div class="band-item">
+    <img src="photos/image 9.jpg" alt="Description" style="width:100%; height:100%; object-fit:cover;">
+</div>
+<div class="band-item">
+    <img src="photos/image 10.jpg" alt="Description" style="width:100%; height:100%; object-fit:cover;">
+</div>
+            <!-- Copie pour boucle infinie -->
+<div class="band-item">
+    <img src="photos/image 4.jpg" alt="Description" style="width:100%; height:100%; object-fit:cover;">
+</div>
+<div class="band-item">
+    <img src="photos/image 5.jpg" alt="Description" style="width:100%; height:100%; object-fit:cover;">
+</div>
+<div class="band-item">
+    <img src="photos/image 6.jpg" alt="Description" style="width:100%; height:100%; object-fit:cover;">
+</div>
+<div class="band-item">
+    <img src="photos/image 7.jpg" alt="Description" style="width:100%; height:100%; object-fit:cover;">
+</div>
+<div class="band-item">
+    <img src="photos/image 8.jpg" alt="Description" style="width:100%; height:100%; object-fit:cover;">
+</div>
+<div class="band-item">
+    <img src="photos/image 9.jpg" alt="Description" style="width:100%; height:100%; object-fit:cover;">
+</div>
+<div class="band-item">
+    <img src="photos/image 10.jpg" alt="Description" style="width:100%; height:100%; object-fit:cover;">
+</div>
+        </div>
+    </div>
+
+    <!-- PRICING -->
+    <div id="pricing" style="background: var(--bg); padding: 100px 48px;">
+        <div style="max-width: 900px; margin: 0 auto;">
+            <div class="section-tag reveal">Tarifs</div>
+            <h2 class="section-title reveal">Choisis ton<br>aventure.</h2>
+
+            <!-- Toggle mensuel / annuel -->
+            <div class="pricing-toggle reveal" id="pricingToggle">
+                <span class="toggle-label active" id="lblMonthly">Mensuel</span>
+                <div class="toggle-track" onclick="switchBilling()">
+                    <div class="toggle-thumb" id="toggleThumb"></div>
+                </div>
+                <span class="toggle-label" id="lblAnnual">Annuel</span>
+                <div class="annual-badge" id="annualBadge">−33%</div>
+            </div>
+
+            <div class="pricing-grid">
+                <!-- FREE -->
+                <div class="pricing-card reveal">
+                    <div class="pricing-plan">Gratuit</div>
+                    <div class="pricing-price">
+                        <span class="price-amount">0€</span>
+                        <span class="price-period">/ toujours</span>
+                    </div>
+                    <p class="pricing-desc">Commence l'aventure sans engagement. Parfait pour découvrir Odysport.</p>
+                    <ul class="pricing-features">
+                        <li class="feat-yes">📖 4 histoires par semaine</li>
+                        <li class="feat-yes">📍 Suivi GPS en temps réel</li>
+                        <li class="feat-yes">🏅 Badges & XP</li>
+                        <li class="feat-yes">📊 Stats de session</li>
+                        <li class="feat-no">🚫 Publicités présentes</li>
+                        <li class="feat-no">📵 Mode hors connexion</li>
+                        <li class="feat-no">👥 Groupes d'amis</li>
+                    </ul>
+                    <a href="index.html" class="btn-pricing free">Commencer gratuitement</a>
+                </div>
+
+                <!-- PREMIUM -->
+                <div class="pricing-card premium reveal" style="transition-delay:0.15s">
+                    <div class="premium-glow"></div>
+                    <div class="premium-ribbon">Recommandé</div>
+                    <div class="pricing-plan">Premium</div>
+                    <div class="pricing-price">
+                        <span class="price-amount" id="premiumPrice">4,99€</span>
+                        <span class="price-period" id="premiumPeriod">/ mois</span>
+                    </div>
+                    <p class="pricing-desc" id="premiumDesc">L'expérience Odysport sans limites. Plonge dans l'épopée complète.</p>
+                    <ul class="pricing-features">
+                        <li class="feat-yes">📖 Histoires <strong>illimitées</strong></li>
+                        <li class="feat-yes">📍 Suivi GPS en temps réel</li>
+                        <li class="feat-yes">🏅 Badges & XP</li>
+                        <li class="feat-yes">📊 Stats de session</li>
+                        <li class="feat-yes">✅ <strong>Sans publicité</strong></li>
+                        <li class="feat-yes">📶 <strong>Mode hors connexion</strong></li>
+                        <li class="feat-yes">👥 <strong>Groupes d'amis</strong></li>
+                    </ul>
+                    <a href="index.html" class="btn-pricing premium-btn">Rejoindre le premium</a>
+                    <p class="annual-saving" id="annualSaving" style="display:none;">Soit <strong>3,33€/mois</strong> — économise 19,89€/an</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- CTA FINAL -->
+    <div class="cta-block">
+        <div class="hero-tag reveal" style="display:inline-flex;">Prêt à écrire ta légende ?</div>
+        <h2 class="section-title reveal">Lance-toi<br>maintenant.</h2>
+        <p class="reveal">Rejoins l'aventure Odysport. Chaque sortie est un chapitre. Chaque kilomètre, une victoire.</p>
+        <div class="hero-actions reveal">
+            <a href="app.html" class="btn-primary">
+                Entrer dans l'arène
+                <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                    <path d="M3 8h10M9 4l4 4-4 4" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+            </a>
+        </div>
+    </div>
+
+    <!-- FOOTER -->
+    <footer>
+        <a class="nav-logo" href="#">ODY<span>SPORT</span></a>
+        <p>© 2025 Odysport — L'aventure commence ici.</p>
+    </footer>
+
+    <script>
+        // ── CUSTOM CURSOR ──
+        const cursor = document.getElementById('cursor');
+        const ring = document.getElementById('cursorRing');
+        let mouseX = 0, mouseY = 0;
+        let ringX = 0, ringY = 0;
+
+        document.addEventListener('mousemove', e => {
+            mouseX = e.clientX;
+            mouseY = e.clientY;
+            cursor.style.left = mouseX + 'px';
+            cursor.style.top = mouseY + 'px';
+        });
+
+        function animateRing() {
+            ringX += (mouseX - ringX) * 0.12;
+            ringY += (mouseY - ringY) * 0.12;
+            ring.style.left = ringX + 'px';
+            ring.style.top = ringY + 'px';
+            requestAnimationFrame(animateRing);
+        }
+        animateRing();
+
+        document.querySelectorAll('a, button, .dot').forEach(el => {
+            el.addEventListener('mouseenter', () => {
+                cursor.style.width = '20px';
+                cursor.style.height = '20px';
+                ring.style.width = '56px';
+                ring.style.height = '56px';
+            });
+            el.addEventListener('mouseleave', () => {
+                cursor.style.width = '12px';
+                cursor.style.height = '12px';
+                ring.style.width = '36px';
+                ring.style.height = '36px';
+            });
+        });
+
+        // ── HERO SLIDESHOW ──
+        const slides = document.querySelectorAll('.slide');
+        const dots = document.querySelectorAll('.dot');
+        let current = 0;
+        let autoSlide;
+
+        function goToSlide(n) {
+            slides[current].classList.remove('active');
+            dots[current].classList.remove('active');
+            current = n;
+            slides[current].classList.add('active');
+            dots[current].classList.add('active');
+            resetAuto();
+        }
+
+        function nextSlide() {
+            goToSlide((current + 1) % slides.length);
+        }
+
+        function resetAuto() {
+            clearInterval(autoSlide);
+            autoSlide = setInterval(nextSlide, 4500);
+        }
+        resetAuto();
+
+        // ── SCROLL REVEAL ──
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, { threshold: 0.15 });
+
+        document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+        // ── PRICING TOGGLE ──
+        let isAnnual = false;
+
+        function switchBilling() {
+            isAnnual = !isAnnual;
+            const thumb = document.getElementById('toggleThumb');
+            const track = thumb.parentElement;
+            const badge = document.getElementById('annualBadge');
+            const lblM = document.getElementById('lblMonthly');
+            const lblA = document.getElementById('lblAnnual');
+            const price = document.getElementById('premiumPrice');
+            const period = document.getElementById('premiumPeriod');
+            const saving = document.getElementById('annualSaving');
+            const desc = document.getElementById('premiumDesc');
+
+            thumb.classList.toggle('on', isAnnual);
+            track.classList.toggle('on', isAnnual);
+            badge.classList.toggle('visible', isAnnual);
+            lblM.classList.toggle('active', !isAnnual);
+            lblA.classList.toggle('active', isAnnual);
+
+            if (isAnnual) {
+                price.textContent = '39,99€';
+                period.textContent = '/ an';
+                saving.style.display = 'block';
+                desc.textContent = 'Le meilleur rapport qualité/aventure. 2 mois offerts par rapport au mensuel.';
+            } else {
+                price.textContent = '4,99€';
+                period.textContent = '/ mois';
+                saving.style.display = 'none';
+                desc.textContent = "L'expérience Odysport sans limite. Plonge dans l'épopée complète.";
+            }
+        }
+
+        // ── PARALLAX HERO ──
+        window.addEventListener('scroll', () => {
+            const scrollY = window.scrollY;
+            document.querySelectorAll('.slide').forEach(s => {
+                s.style.transform = `translateY(${scrollY * 0.3}px)`;
+            });
+        });
+    </script>
+</body>
+</html>
